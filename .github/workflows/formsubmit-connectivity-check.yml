@@ -1,0 +1,20 @@
+name: FormSubmit connectivity check
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  submit-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Submit clearly labeled test enquiry
+        run: |
+          curl --fail-with-body --silent --show-error --max-time 30 \
+            --request POST \
+            --header 'Content-Type: application/json' \
+            --header 'Accept: application/json' \
+            --data '{"_subject":"Ayfa Mart WEBSITE TEST - no customer order","_honey":"","Full Name":"Website test (not a customer)","Phone / WhatsApp Number":"+96800000000","Location and Delivery Address":"Test only, Oman","Interested Chromebook Brand / Model":"Other","Additional Message":"Automated connectivity test. No customer enquiry."}' \
+            'https://formsubmit.co/ajax/ikmarketing975@gmail.com'
